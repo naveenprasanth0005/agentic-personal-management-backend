@@ -14,3 +14,10 @@
         language: system
         types: [python]
         files: '^backend/.+\.py$'
+
+      - id: pytest
+        name: Run backend tests
+        entry: uv run --project backend pytest
+        language: system
+        pass_filenames: false
+        always_run: true
