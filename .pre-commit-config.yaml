@@ -3,14 +3,19 @@
     hooks:
       - id: ruff-check
         name: Ruff lint
-        entry: uv run --project backend ruff check --fix
+        entry: uv run python -m ruff check --fix
         language: system
         types: [python]
-        files: '^backend/.+\.py$'
 
       - id: ruff-format
         name: Ruff format
-        entry: uv run --project backend ruff format
+        entry: uv run python -m ruff format
         language: system
         types: [python]
-        files: '^backend/.+\.py$'
+
+      - id: pytest
+        name: Run backend tests
+        entry: uv run python -m pytest
+        language: system
+        pass_filenames: false
+        always_run: true
