@@ -1,4 +1,3 @@
-
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
@@ -13,7 +12,7 @@ async def lifespan(app: FastAPI):
     print("Starting application...")
 
     try:
-        with engine.connect() as connection:
+        with engine.connect():
             print("Database connected successfully!")
     except Exception as exc:
         print(f"Database connection failed: {exc}")

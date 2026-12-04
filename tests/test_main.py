@@ -9,7 +9,10 @@ def test_root_endpoint() -> None:
     response = client.get("/")
 
     assert response.status_code == 200
-    assert response.json() == {"message": "Backend is running"}
+    assert response.json() == {
+        "message": "Personal Life Management API is running",
+        "version": "1.0.0",
+    }
 
 
 def test_health_endpoint() -> None:
