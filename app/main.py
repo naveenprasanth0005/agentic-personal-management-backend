@@ -2,25 +2,25 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
+from app.api.v1.router import router as api_router
+from app.core.base import Base
 from app.core.config import settings
 from app.core.database import engine
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Startup
     print("Starting application...")
 
     try:
-        with engine.connect():
-            print("Database connected successfully!")
+        Base.metadata.create_all(bind=engine)
+        print("Database connected and tables created successfully!")
     except Exception as exc:
-        print(f"Database connection failed: {exc}")
+        print(f"Database initialization failed: {exc}")
         raise
 
     yield
 
-    # Shutdown
     engine.dispose()
     print("Database connection pool closed.")
 
@@ -31,6 +31,8 @@ app = FastAPI(
     debug=settings.DEBUG,
     lifespan=lifespan,
 )
+
+app.include_router(api_router)
 
 
 @app.get("/")
